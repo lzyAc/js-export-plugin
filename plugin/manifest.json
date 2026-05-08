@@ -1,0 +1,7 @@
+{
+  "name": "Design Data Exporter",
+  "id": "design-data-exporter",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html"
+}

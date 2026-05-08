@@ -1,0 +1,33 @@
+# 旧版本归档
+/archive/
+
+# Claude workspace settings
+.claude/
+
+# Root files (canonical versions in plugin/)
+/code.js
+/manifest.json
+/ui.html
+/bridge_server.py
+/design-export-to-code.skill.md
+
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# 桥接服务导出目录
+/exports/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

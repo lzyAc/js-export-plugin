@@ -1,0 +1,302 @@
+{
+  "source": "jsdesign",
+  "version": "1.0",
+  "exportedAt": "2026-05-08T09:55:59.470Z",
+  "selection": [
+    {
+      "id": "240:2",
+      "name": "Desktop 1",
+      "type": "FRAME",
+      "visible": true,
+      "width": 1440,
+      "height": 1024,
+      "x": -1572,
+      "y": -502,
+      "layoutMode": "NONE",
+      "fills": [{ "type": "SOLID", "color": { "r": 255, "g": 255, "b": 255, "a": 1 } }],
+      "children": [
+        {
+          "id": "240:14",
+          "name": "画板 3",
+          "type": "FRAME",
+          "width": 1440, "height": 1024,
+          "layoutMode": "VERTICAL",
+          "paddingLeft": 0, "paddingRight": 0, "paddingTop": 0, "paddingBottom": 0,
+          "itemSpacing": 0,
+          "children": [
+            {
+              "id": "240:34",
+              "name": "顶部",
+              "type": "FRAME",
+              "width": 1440, "height": 88,
+              "layoutMode": "HORIZONTAL",
+              "primaryAxisAlignItems": "SPACE_BETWEEN",
+              "counterAxisAlignItems": "CENTER",
+              "paddingLeft": 16, "paddingRight": 16, "paddingTop": 24, "paddingBottom": 24,
+              "itemSpacing": 24,
+              "fills": [{ "type": "SOLID", "color": { "r": 255, "g": 255, "b": 255, "a": 1 } }],
+              "children": [
+                {
+                  "id": "88:1", "name": "logo", "type": "FRAME",
+                  "width": 150, "height": 38,
+                  "children": [
+                    { "id": "240:520", "name": "logo.png", "type": "RECTANGLE",
+                      "width": 118, "height": 38,
+                      "fills": [{ "type": "IMAGE" }] }
+                  ]
+                },
+                {
+                  "id": "240:44", "name": "搜索框", "type": "FRAME",
+                  "width": 437, "height": 40,
+                  "cornerRadius": 30,
+                  "layoutMode": "HORIZONTAL",
+                  "paddingLeft": 16, "paddingRight": 16, "paddingTop": 8, "paddingBottom": 8,
+                  "itemSpacing": 8,
+                  "fills": [{ "type": "SOLID", "color": { "r": 242, "g": 244, "b": 246, "a": 1 } }],
+                  "children": [
+                    { "id": "240:522", "name": "Icon/search", "type": "INSTANCE",
+                      "width": 16, "height": 16 },
+                    { "id": "240:441", "name": "搜索文本", "type": "TEXT",
+                      "characters": "搜索您感兴趣的藏品",
+                      "fontSize": 14,
+                      "fontName": { "family": "SourceHanSansCN", "style": "Regular" },
+                      "fills": [{ "type": "SOLID", "color": { "r": 176, "g": 176, "b": 176, "a": 1 } }] }
+                  ]
+                },
+                {
+                  "id": "240:7", "name": "画板 2", "type": "FRAME",
+                  "width": 212, "height": 24,
+                  "layoutMode": "HORIZONTAL",
+                  "paddingLeft": 28, "paddingRight": 28, "itemSpacing": 28,
+                  "children": [
+                    { "id": "240:442", "name": "店铺管理", "type": "TEXT",
+                      "characters": "店铺管理", "fontSize": 16,
+                      "fontName": { "family": "SourceHanSansCN", "style": "Regular" } },
+                    { "id": "240:443", "name": "业务合作", "type": "TEXT",
+                      "characters": "业务合作", "fontSize": 16,
+                      "fontName": { "family": "SourceHanSansCN", "style": "Regular" } }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "240:35", "name": "主区域", "type": "FRAME",
+              "width": 1440, "height": 936,
+              "layoutMode": "HORIZONTAL",
+              "paddingLeft": 16, "paddingRight": 16, "paddingTop": 16, "paddingBottom": 16,
+              "itemSpacing": 32,
+              "children": [
+                {
+                  "id": "240:36", "name": "左侧导栏", "type": "FRAME",
+                  "width": 218, "height": 904,
+                  "layoutMode": "VERTICAL",
+                  "primaryAxisAlignItems": "SPACE_BETWEEN",
+                  "children": [
+                    {
+                      "id": "24:243", "name": "导航列表", "type": "INSTANCE",
+                      "width": 218, "height": 270,
+                      "layoutMode": "VERTICAL",
+                      "itemSpacing": 10,
+                      "children": [
+                        { "id": "240:48", "name": "首页", "type": "FRAME",
+                          "width": 218, "height": 42,
+                          "layoutMode": "HORIZONTAL",
+                          "paddingLeft": 16, "itemSpacing": 8,
+                          "fills": [{ "type": "SOLID", "color": { "r": 242, "g": 244, "b": 246, "a": 1 } }],
+                          "children": [
+                            { "id": "240:525", "name": "Icon/home", "type": "INSTANCE", "width": 24, "height": 24 },
+                            { "id": "240:47", "name": "首页文本", "type": "TEXT",
+                              "characters": "首页", "fontSize": 18,
+                              "fontName": { "family": "SourceHanSansCN", "style": "Medium" } }
+                          ]
+                        },
+                        { "id": "240:49", "name": "拍卖", "type": "FRAME",
+                          "width": 218, "height": 43,
+                          "layoutMode": "HORIZONTAL", "paddingLeft": 16, "itemSpacing": 8,
+                          "children": [
+                            { "id": "calendar-icon", "name": "日历图标", "type": "FRAME", "width": 24, "height": 24 },
+                            { "id": "240:51", "name": "拍卖文本", "type": "TEXT",
+                              "characters": "拍卖", "fontSize": 18,
+                              "fontName": { "family": "SourceHanSansCN", "style": "Regular" } }
+                          ]
+                        },
+                        { "id": "24:290", "name": "社区", "type": "FRAME",
+                          "width": 218, "height": 43,
+                          "layoutMode": "HORIZONTAL", "paddingLeft": 16, "itemSpacing": 8,
+                          "children": [
+                            { "id": "community-icon", "name": "社区图标", "type": "INSTANCE", "width": 24, "height": 24 },
+                            { "id": "24:293", "name": "社区文本", "type": "TEXT",
+                              "characters": "社区", "fontSize": 18,
+                              "fontName": { "family": "SourceHanSansCN", "style": "Regular" } }
+                          ]
+                        },
+                        { "id": "240:52", "name": "通知", "type": "FRAME",
+                          "width": 218, "height": 43,
+                          "layoutMode": "HORIZONTAL", "paddingLeft": 16, "itemSpacing": 8,
+                          "children": [
+                            { "id": "notification-icon", "name": "通知图标", "type": "FRAME", "width": 24, "height": 24 },
+                            { "id": "240:54", "name": "通知文本", "type": "TEXT",
+                              "characters": "通知", "fontSize": 18,
+                              "fontName": { "family": "SourceHanSansCN", "style": "Regular" } }
+                          ]
+                        },
+                        {
+                          "id": "24:237", "name": "我的", "type": "FRAME",
+                          "width": 218, "height": 59,
+                          "layoutMode": "HORIZONTAL", "paddingLeft": 16, "itemSpacing": 8,
+                          "children": [
+                            { "id": "24:240", "name": "登录按钮", "type": "FRAME",
+                              "width": 186, "height": 43,
+                              "layoutMode": "VERTICAL",
+                              "fills": [{ "type": "SOLID", "color": { "r": 238, "g": 63, "b": 78, "a": 1 } }],
+                              "children": [
+                                { "id": "24:239", "name": "登录文本", "type": "TEXT",
+                                  "characters": "登录", "fontSize": 18,
+                                  "fontName": { "family": "SourceHanSansCN", "style": "Regular" } }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "240:58", "name": "更多选项", "type": "FRAME",
+                      "width": 218, "height": 59,
+                      "layoutMode": "HORIZONTAL", "paddingLeft": 16, "itemSpacing": 8,
+                      "children": [
+                        { "id": "more-icon", "name": "更多图标", "type": "FRAME", "width": 24, "height": 24 },
+                        { "id": "more-text", "name": "更多文本", "type": "TEXT",
+                          "characters": "更多", "fontSize": 16 }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "240:446", "name": "内容区域", "type": "FRAME",
+                  "width": 1158, "height": 904,
+                  "layoutMode": "VERTICAL", "itemSpacing": 28,
+                  "fills": [{ "type": "SOLID", "color": { "r": 255, "g": 255, "b": 255, "a": 1 } }],
+                  "children": [
+                    {
+                      "id": "filter-bar", "name": "内容筛选", "type": "FRAME",
+                      "width": 1158, "height": 40,
+                      "layoutMode": "HORIZONTAL",
+                      "children": [
+                        { "id": "tab-1", "name": "推荐", "type": "FRAME",
+                          "width": 60, "height": 40,
+                          "cornerRadius": 30,
+                          "fills": [{ "type": "SOLID", "color": { "r": 242, "g": 244, "b": 246, "a": 1 } }],
+                          "children": [
+                            { "id": "240:445", "name": "推荐文本", "type": "TEXT",
+                              "characters": "推荐", "fontSize": 16,
+                              "fontName": { "family": "SourceHanSansCN", "style": "Medium" },
+                              "fills": [{ "type": "SOLID", "color": { "r": 32, "g": 32, "b": 32, "a": 1 } }] }
+                          ]
+                        },
+                        { "id": "tab-2", "name": "外币", "type": "FRAME",
+                          "width": 64, "height": 40,
+                          "children": [
+                            { "id": "240:513", "name": "外币文本", "type": "TEXT",
+                              "characters": "外币", "fontSize": 16,
+                              "fills": [{ "type": "SOLID", "color": { "r": 96, "g": 96, "b": 96, "a": 1 } }] }
+                          ]
+                        },
+                        { "id": "tab-3", "name": "外钞", "type": "FRAME", "width": 64, "height": 40,
+                          "children": [
+                            { "id": "240:515", "name": "外钞文本", "type": "TEXT",
+                              "characters": "外钞", "fontSize": 16,
+                              "fills": [{ "type": "SOLID", "color": { "r": 96, "g": 96, "b": 96, "a": 1 } }] }
+                          ]
+                        },
+                        { "id": "tab-4", "name": "纪念币", "type": "FRAME", "width": 80, "height": 40,
+                          "children": [
+                            { "id": "240:449", "name": "纪念币文本", "type": "TEXT",
+                              "characters": "纪念币", "fontSize": 16,
+                              "fills": [{ "type": "SOLID", "color": { "r": 96, "g": 96, "b": 96, "a": 1 } }] }
+                          ]
+                        },
+                        { "id": "tab-5", "name": "银元", "type": "FRAME", "width": 64, "height": 40,
+                          "children": [
+                            { "id": "240:507", "name": "银元文本", "type": "TEXT",
+                              "characters": "银元", "fontSize": 16,
+                              "fills": [{ "type": "SOLID", "color": { "r": 96, "g": 96, "b": 96, "a": 1 } }] }
+                          ]
+                        },
+                        { "id": "tab-6", "name": "邮票", "type": "FRAME", "width": 64, "height": 40,
+                          "children": [
+                            { "id": "240:509", "name": "邮票文本", "type": "TEXT",
+                              "characters": "邮票", "fontSize": 16,
+                              "fills": [{ "type": "SOLID", "color": { "r": 96, "g": 96, "b": 96, "a": 1 } }] }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "240:260", "name": "卡片网格", "type": "FRAME",
+                      "width": 1158, "height": 680,
+                      "layoutMode": "VERTICAL", "itemSpacing": 28,
+                      "children": [
+                        {
+                          "id": "240:262", "name": "宝贝item", "type": "INSTANCE",
+                          "width": 204, "height": 330,
+                          "layoutMode": "VERTICAL",
+                          "children": [
+                            { "id": "16:3", "name": "图片", "type": "GROUP",
+                              "width": 204, "height": 204,
+                              "children": [
+                                { "id": "16:4", "name": "蒙版", "type": "RECTANGLE",
+                                  "width": 204, "height": 204,
+                                  "topLeftRadius": 8, "topRightRadius": 8,
+                                  "fills": [{ "type": "SOLID", "color": { "r": 242, "g": 244, "b": 246, "a": 1 } }, { "type": "IMAGE" }],
+                                  "strokes": [{ "type": "SOLID", "color": { "r": 151, "g": 151, "b": 151 } }],
+                                  "strokeWeight": 1
+                                },
+                                { "id": "16:5", "name": "时间", "type": "FRAME",
+                                  "width": 204, "height": 35, "y": 169,
+                                  "fills": [{ "type": "GRADIENT_LINEAR" }],
+                                  "children": [
+                                    { "id": "16:6", "name": "截拍时间", "type": "TEXT",
+                                      "characters": "距离截拍还有3小时15分钟",
+                                      "fontSize": 11,
+                                      "fontName": { "family": "SourceHanSansCN", "style": "Regular" },
+                                      "textAlignHorizontal": "CENTER",
+                                      "fills": [{ "type": "SOLID", "color": { "r": 255, "g": 255, "b": 255, "a": 1 } }],
+                                      "effects": [{ "type": "DROP_SHADOW", "radius": 3, "color": { "r": 0, "g": 0, "b": 0, "a": 0.15 }, "offset": { "x": 0, "y": 1 } }] }
+                                  ]
+                                }
+                              ]
+                            },
+                            { "id": "16:7", "name": "信息", "type": "FRAME",
+                              "width": 204, "height": 126,
+                              "layoutMode": "VERTICAL",
+                              "paddingLeft": 8, "paddingRight": 8, "paddingTop": 4, "paddingBottom": 8,
+                              "itemSpacing": 4,
+                              "fills": [{ "type": "SOLID", "color": { "r": 255, "g": 255, "b": 255, "a": 1 } }],
+                              "children": [
+                                { "id": "16:8", "name": "核心信息", "type": "FRAME",
+                                  "width": 188, "height": 74,
+                                  "layoutMode": "VERTICAL",
+                                  "children": [
+                                    { "id": "16:9", "name": "商品标题", "type": "TEXT",
+                                      "characters": "1993年1/4盎司孔雀开屏纪念金币",
+                                      "fontSize": 14,
+                                      "lineHeight": { "unit": "PIXELS", "value": 24 },
+                                      "fontName": { "family": "SourceHanSansCN", "style": "Regular" } }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

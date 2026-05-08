@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>收藏品拍卖平台</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { font-size: 16px; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SourceHanSansCN", "Microsoft YaHei", sans-serif;
+      color: #202020;
+      background: #f8f9fa;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== Layout ===== */
+    .app {
+      max-width: 1440px;
+      margin: 0 auto;
+      background: #fff;
+      min-height: 100vh;
+    }
+
+    /* ===== Header ===== */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 16px;
+      height: 88px;
+      background: #fff;
+      border-bottom: 1px solid #f0f0f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-logo {
+      flex-shrink: 0;
+      height: 38px;
+      display: flex;
+      align-items: center;
+    }
+    .header-logo svg {
+      height: 38px;
+      width: auto;
+    }
+    .header-search {
+      flex: 1;
+      max-width: 437px;
+      margin: 0 24px;
+      position: relative;
+    }
+    .header-search input {
+      width: 100%;
+      height: 40px;
+      padding: 8px 16px 8px 44px;
+      border: none;
+      border-radius: 30px;
+      background: #f2f4f6;
+      font-size: 14px;
+      color: #202020;
+      outline: none;
+      transition: box-shadow 0.2s;
+    }
+    .header-search input::placeholder { color: #b0b0b0; }
+    .header-search input:focus { box-shadow: 0 0 0 2px rgba(79,140,255,0.3); }
+    .header-search .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: #606060;
+      pointer-events: none;
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-shrink: 0;
+    }
+    .header-nav a {
+      font-size: 16px;
+      color: #202020;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .header-nav a:hover { color: #EE3F4E; }
+    .header-nav a.active { color: #EE3F4E; font-weight: 500; }
+
+    /* ===== Hamburger (Mobile) ===== */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #202020;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+
+    /* ===== Main Layout ===== */
+    .main {
+      display: flex;
+      min-height: calc(100vh - 88px);
+    }
+
+    /* ===== Sidebar ===== */
+    .sidebar {
+      width: 218px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0;
+      background: #fff;
+      border-right: 1px solid #f0f0f0;
+      transition: transform 0.3s, width 0.3s;
+    }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 0;
+    }
+    .sidebar-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 0;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      font-size: 18px;
+      color: #202020;
+      font-weight: 400;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+    .sidebar-nav-item:hover { background: #f2f4f6; }
+    .sidebar-nav-item.active {
+      background: #f2f4f6;
+      color: #EE3F4E;
+      font-weight: 500;
+    }
+    .sidebar-nav-item .icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      color: #606060;
+    }
+    .sidebar-nav-item.active .icon { color: #EE3F4E; }
+    .sidebar-nav-item .label { white-space: nowrap; }
+
+    .sidebar-bottom {
+      padding: 16px;
+      border-top: 1px solid #f0f0f0;
+    }
+    .sidebar-login-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 43px;
+      background: #EE3F4E;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .sidebar-login-btn:hover { background: #d63444; }
+
+    .sidebar-more {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px;
+      font-size: 16px;
+      color: #333;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .sidebar-more:hover { background: #f2f4f6; }
+    .sidebar-more .icon { width: 24px; height: 24px; color: #333; }
+
+    /* ===== Content Area ===== */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding: 16px;
+      min-width: 0;
+    }
+
+    /* ===== Filter Tabs ===== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      align-items: center;
+    }
+    .filter-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 16px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      background: none;
+      color: #606060;
+      font-weight: 400;
+    }
+    .filter-tab:hover { background: #f2f4f6; }
+    .filter-tab.active {
+      background: #f2f4f6;
+      color: #202020;
+      font-weight: 500;
+    }
+
+    /* ===== Card Grid ===== */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      padding-bottom: 40px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 0;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+      border: 1px solid #f0f0f0;
+      border-radius: 8px;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+
+    .card-image {
+      position: relative;
+      width: 100%;
+      padding-bottom: 100%; /* 1:1 */
+      background: #f2f4f6;
+      overflow: hidden;
+    }
+    .card-image img {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-image .placeholder-img {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ccc;
+      font-size: 48px;
+    }
+    .card-image .time-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 35px;
+      background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 6px;
+    }
+    .card-image .time-overlay span {
+      font-size: 11px;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .card-info {
+      padding: 4px 8px 8px;
+      background: #fff;
+    }
+    .card-title {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #202020;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 42px;
+      margin-bottom: 4px;
+    }
+    .card-tags {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 6px;
+      height: 18px;
+      border-radius: 3px;
+      font-size: 11px;
+      border: 1px solid #e0e0e0;
+      color: #888;
+    }
+    .card-tag.auction {
+      background: #fff3cd;
+      border-color: #ffc107;
+      color: #856404;
+    }
+    .card-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+    .card-price {
+      font-size: 16px;
+      font-weight: 600;
+      color: #EE3F4E;
+    }
+    .card-price .currency {
+      font-size: 12px;
+      font-weight: 400;
+    }
+    .card-bids {
+      font-size: 12px;
+      color: #999;
+    }
+
+    /* ===== No Results ===== */
+    .no-results {
+      display: none;
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: #999;
+      font-size: 16px;
+    }
+    .no-results.show { display: block; }
+
+    /* ===== Responsive ===== */
+
+    /* Tablet */
+    @media (max-width: 1024px) {
+      .sidebar { width: 64px; }
+      .sidebar-nav-item .label { display: none; }
+      .sidebar-nav-item { justify-content: center; padding: 12px; }
+      .sidebar-login-btn { font-size: 0; border-radius: 50%; width: 40px; height: 40px; margin: 0 auto; }
+      .sidebar-login-btn::after { content: "→"; font-size: 18px; }
+      .sidebar-more { justify-content: center; }
+      .sidebar-more .label { display: none; }
+      .card-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .header-nav { display: none; }
+      .header-nav.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 88px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 16px;
+        gap: 16px;
+        border-bottom: 1px solid #f0f0f0;
+        z-index: 99;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      }
+      .header-search { max-width: none; margin: 0 12px; }
+
+      .sidebar {
+        position: fixed;
+        top: 88px;
+        left: 0;
+        bottom: 0;
+        z-index: 90;
+        transform: translateX(-100%);
+        width: 260px;
+        box-shadow: 2px 0 12px rgba(0,0,0,0.1);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-nav-item .label { display: inline; }
+      .sidebar-nav-item { justify-content: flex-start; padding: 8px 16px; }
+      .sidebar-more { justify-content: flex-start; }
+      .sidebar-more .label { display: inline; }
+      .sidebar-login-btn { font-size: 18px; border-radius: 6px; width: 100%; height: 43px; }
+      .sidebar-login-btn::after { display: none; }
+
+      .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 88px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.3);
+        z-index: 89;
+      }
+      .sidebar-overlay.show { display: block; }
+
+      .main { position: relative; }
+      .content { padding: 12px; gap: 20px; }
+      .card-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+      .filter-tab { font-size: 14px; padding: 6px 12px; height: 34px; }
+    }
+
+    @media (max-width: 480px) {
+      .card-grid { grid-template-columns: 1fr; }
+      .header { padding: 16px 12px; height: 64px; }
+      .sidebar { top: 64px; }
+      .sidebar-overlay { top: 64px; }
+      .header-nav.open { top: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===== Header ===== -->
+    <header class="header">
+      <button class="hamburger" id="hamburger" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="header-logo">
+        <svg viewBox="0 0 150 38" fill="none">
+          <rect x="0" y="4" width="32" height="30" rx="6" fill="#EE3F4E"/>
+          <text x="8" y="25" fill="#fff" font-size="16" font-weight="bold" font-family="serif">藏</text>
+          <text x="40" y="27" fill="#202020" font-size="20" font-weight="700" font-family="serif">藏宝阁</text>
+        </svg>
+      </div>
+
+      <div class="header-search">
+        <svg class="search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="6.5" cy="6.5" r="5.5"/>
+          <line x1="10.5" y1="10.5" x2="15" y2="15"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="搜索您感兴趣的藏品" />
+      </div>
+
+      <nav class="header-nav" id="headerNav">
+        <a href="#" class="active">店铺管理</a>
+        <a href="#">业务合作</a>
+      </nav>
+    </header>
+
+    <!-- ===== Sidebar Overlay (Mobile) ===== -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ===== Main ===== -->
+    <div class="main">
+
+      <!-- ===== Sidebar ===== -->
+      <aside class="sidebar" id="sidebar">
+        <div>
+          <nav class="sidebar-nav" id="sidebarNav">
+            <button class="sidebar-nav-item active" data-tab="推荐">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/>
+              </svg>
+              <span class="label">首页</span>
+            </button>
+            <button class="sidebar-nav-item" data-tab="拍卖">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+              <span class="label">拍卖</span>
+            </button>
+            <button class="sidebar-nav-item" data-tab="社区">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 8c-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4z"/>
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                <circle cx="12" cy="12" r="10"/>
+              </svg>
+              <span class="label">社区</span>
+            </button>
+            <button class="sidebar-nav-item" data-tab="通知">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a1.999 1.999 0 01-3.46 0"/>
+              </svg>
+              <span class="label">通知</span>
+            </button>
+          </nav>
+        </div>
+
+        <div>
+          <div class="sidebar-bottom">
+            <button class="sidebar-login-btn">登录</button>
+          </div>
+          <div class="sidebar-more">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="5" r="1.5"/>
+              <circle cx="12" cy="12" r="1.5"/>
+              <circle cx="12" cy="19" r="1.5"/>
+            </svg>
+            <span class="label">更多</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ===== Content ===== -->
+      <main class="content">
+
+        <!-- Filter Bar -->
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-tab active" data-filter="推荐">推荐</button>
+          <button class="filter-tab" data-filter="外币">外币</button>
+          <button class="filter-tab" data-filter="外钞">外钞</button>
+          <button class="filter-tab" data-filter="纪念币">纪念币</button>
+          <button class="filter-tab" data-filter="银元">银元</button>
+          <button class="filter-tab" data-filter="邮票">邮票</button>
+        </div>
+
+        <!-- Card Grid -->
+        <div class="card-grid" id="cardGrid">
+          <div class="no-results" id="noResults">没有找到匹配的藏品</div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // ===== Sample Product Data (基于设计稿中的宝贝item) =====
+    const products = [
+      { title: '1993年1/4盎司孔雀开屏纪念金币', category: '纪念币', price: 26800, bids: 12, tag: '拍卖', timeLeft: '距离截拍还有3小时15分' },
+      { title: '1980年猴年生肖纪念邮票四方连', category: '邮票', price: 5800, bids: 8, tag: '拍卖', timeLeft: '距离截拍还有1天2小时' },
+      { title: '民国三年袁像银元伍圆样币', category: '银元', price: 35000, bids: 24, tag: '拍卖', timeLeft: '距离截拍还有5小时30分' },
+      { title: '2008年奥运会纪念钞十连号', category: '外钞', price: 12800, bids: 15, tag: '拍卖', timeLeft: '距离截拍还有2小时' },
+      { title: '1995年台湾光复五十周年纪念银币', category: '纪念币', price: 8900, bids: 6, tag: '拍卖', timeLeft: '距离截拍还有6小时' },
+      { title: '第三套人民币壹角背绿水印', category: '外币', price: 42000, bids: 31, tag: '拍卖', timeLeft: '距离截拍还有45分钟' },
+      { title: '1997年香港回归纪念金币套装', category: '纪念币', price: 18800, bids: 9, tag: '拍卖', timeLeft: '距离截拍还有3小时' },
+      { title: 'T46庚申年猴年邮票首日封', category: '邮票', price: 15600, bids: 18, tag: '拍卖', timeLeft: '距离截拍还有8小时' },
+      { title: '光绪元宝北洋造库平七钱二分', category: '银元', price: 28000, bids: 22, tag: '拍卖', timeLeft: '距离截拍还有1小时20分' },
+      { title: '2015年航天纪念钞豹子号', category: '外钞', price: 6800, bids: 4, tag: '拍卖', timeLeft: '距离截拍还有12小时' },
+      { title: '1982年熊猫纪念金币1盎司', category: '纪念币', price: 32000, bids: 14, tag: '拍卖', timeLeft: '距离截拍还有4小时' },
+      { title: '1960年第三套人民币贰元车工', category: '外币', price: 22000, bids: 19, tag: '拍卖', timeLeft: '距离截拍还有2小时40分' },
+      { title: '1999年建国五十周年纪念钞三连体', category: '外钞', price: 9800, bids: 7, tag: '拍卖', timeLeft: '距离截拍还有7小时' },
+      { title: '光绪银币丁未一两', category: '银元', price: 55000, bids: 27, tag: '拍卖', timeLeft: '距离截拍还有50分钟' },
+      { title: '2000年龙年生肖纪念邮票大版张', category: '邮票', price: 7600, bids: 11, tag: '拍卖', timeLeft: '距离截拍还有9小时' },
+      { title: '袁世凯像中华民国共和纪念币', category: '纪念币', price: 12500, bids: 5, tag: '拍卖', timeLeft: '距离截拍还有11小时' },
+    ];
+
+    // ===== Render Cards =====
+    const grid = document.getElementById('cardGrid');
+    const noResults = document.getElementById('noResults');
+    let currentFilter = '推荐';
+    let currentSearch = '';
+
+    function renderCards() {
+      const filtered = products.filter(p => {
+        const matchFilter = currentFilter === '推荐' || p.category === currentFilter;
+        const matchSearch = !currentSearch || p.title.includes(currentSearch);
+        return matchFilter && matchSearch;
+      });
+
+      // Remove existing cards (keep noResults)
+      grid.querySelectorAll('.card').forEach(el => el.remove());
+
+      if (filtered.length === 0) {
+        noResults.classList.add('show');
+        return;
+      }
+      noResults.classList.remove('show');
+
+      filtered.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-image">
+            <div class="placeholder-img">🏺</div>
+            <div class="time-overlay"><span>${p.timeLeft}</span></div>
+          </div>
+          <div class="card-info">
+            <div class="card-tags">
+              <span class="card-tag auction">${p.tag}</span>
+            </div>
+            <div class="card-title">${p.title}</div>
+            <div class="card-price-row">
+              <div class="card-price"><span class="currency">¥</span>${p.price.toLocaleString()}</div>
+              <div class="card-bids">${p.bids} 人出价</div>
+            </div>
+          </div>
+        `;
+        grid.insertBefore(card, noResults);
+      });
+    }
+
+    // ===== Filter Tabs =====
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        currentFilter = this.dataset.filter;
+        renderCards();
+      });
+    });
+
+    // ===== Search =====
+    document.getElementById('searchInput').addEventListener('input', function() {
+      currentSearch = this.value.trim();
+      renderCards();
+    });
+
+    // ===== Sidebar Navigation =====
+    document.querySelectorAll('.sidebar-nav-item').forEach(item => {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('.sidebar-nav-item').forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+        // Sync filter tab
+        const tab = this.dataset.tab;
+        const filterBtn = document.querySelector(`.filter-tab[data-filter="${tab}"]`);
+        if (filterBtn) {
+          document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+          filterBtn.classList.add('active');
+          currentFilter = tab;
+          renderCards();
+        }
+        // Close sidebar on mobile
+        closeSidebar();
+      });
+    });
+
+    // ===== Mobile Hamburger =====
+    const hamburger = document.getElementById('hamburger');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const headerNav = document.getElementById('headerNav');
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      overlay.classList.add('show');
+      hamburger.classList.add('active');
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+      hamburger.classList.remove('active');
+    }
+
+    hamburger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      // Toggle sidebar on mobile, header nav on tablet+
+      if (window.innerWidth <= 768) {
+        if (sidebar.classList.contains('open')) {
+          closeSidebar();
+        } else {
+          openSidebar();
+        }
+      } else {
+        headerNav.classList.toggle('open');
+        hamburger.classList.toggle('active');
+      }
+    });
+
+    overlay.addEventListener('click', closeSidebar);
+
+    // Close sidebar on ESC
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeSidebar();
+    });
+
+    // Handle resize: ensure sidebar state resets
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 768) {
+        closeSidebar();
+        headerNav.classList.remove('open');
+      }
+    });
+
+    // ===== Init =====
+    renderCards();
+  </script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Exporter</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 16px;
+      background: #1e1e1e;
+      color: #e0e0e0;
+      font-size: 13px;
+    }
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+    .desc {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 10px 0;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: background 0.15s;
+    }
+    .btn-primary {
+      background: #4f8cff;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #3a73e8; }
+    .btn-primary:disabled { background: #3a4a6a; cursor: not-allowed; }
+    .btn-secondary {
+      background: #333;
+      color: #e0e0e0;
+    }
+    .btn-secondary:hover { background: #444; }
+    .btn-secondary:disabled { background: #2a2a2a; color: #666; cursor: not-allowed; }
+    .btn-success {
+      background: #2a7a3a;
+      color: #fff;
+    }
+    .btn-success:hover { background: #1e6a2e; }
+    .btn-success:disabled { background: #1a3a2a; color: #5a8a6a; cursor: not-allowed; }
+    .status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .status.info { background: #1a3a5c; color: #7ab8ff; }
+    .status.success { background: #1a3a2a; color: #5cd88a; }
+    .status.error { background: #3a1a1a; color: #ff6b6b; }
+    .status .detail {
+      font-size: 11px;
+      color: #999;
+      margin-top: 4px;
+      word-break: break-all;
+    }
+    .status .detail strong {
+      color: #ccc;
+    }
+    .badge {
+      display: inline-block;
+      background: #2a2a2a;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      color: #aaa;
+      margin-top: 8px;
+    }
+    .save-options {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px;
+      background: #252525;
+      border-radius: 8px;
+      border: 1px solid #3a3a3a;
+    }
+    .save-options .label {
+      font-size: 11px;
+      color: #5cd88a;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .btn-icon {
+      display: inline-block;
+      margin-right: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h2>🎨 Design Data Exporter</h2>
+  <p class="desc">
+    导出当前页面的完整设计结构数据（节点树、样式、布局信息），
+    支持保存到文件、桥接服务或剪贴板。
+  </p>
+
+  <button class="btn btn-primary" id="exportPage">导出当前页面</button>
+  <button class="btn btn-secondary" id="exportSelection">导出选中节点</button>
+
+  <div class="save-options" id="saveOptions">
+    <div class="label">✅ 数据已提取 — 选择保存方式</div>
+    <button class="btn btn-success" id="saveToFile">💾 保存到文件</button>
+    <button class="btn btn-secondary" id="copyToClipboard">📋 复制到剪贴板</button>
+  </div>
+
+  <div id="status" class="status info">
+    就绪 — 点击"导出当前页面"开始
+    <div class="detail">保存到文件可立即下载 JSON 格式的设计数据</div>
+  </div>
+
+  <div class="badge">即时设计 Plugin v2.0 — 支持文件保存/桥接/剪贴板</div>
+
+  <script>
+    var exportPageBtn = document.getElementById('exportPage');
+    var exportSelBtn = document.getElementById('exportSelection');
+    var saveOptions = document.getElementById('saveOptions');
+    var saveToFileBtn = document.getElementById('saveToFile');
+    var copyToClipboardBtn = document.getElementById('copyToClipboard');
+    var statusEl = document.getElementById('status');
+    var currentData = null;
+    var currentMeta = { pageName: '', nodeCount: 0 };
+
+    function setStatus(type, text, detail) {
+      statusEl.className = 'status ' + type;
+      statusEl.innerHTML = text;
+      if (detail) {
+        statusEl.innerHTML += '<div class="detail">' + detail + '</div>';
+      }
+    }
+
+    function enableButtons() {
+      exportPageBtn.disabled = false;
+      exportSelBtn.disabled = false;
+    }
+
+    // ========== 生成文件名 ==========
+
+    function generateFileName(pageName) {
+      var now = new Date();
+      var pad = function(n) { return n < 10 ? '0' + n : n; };
+      var ts = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate())
+            + '_' + pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds());
+      var safeName = (pageName || 'design').replace(/[^a-zA-Z0-9\u4e00-\u9fa5_-]/g, '_').substring(0, 30);
+      return 'design_export_' + safeName + '_' + ts + '.json';
+    }
+
+    // ========== 保存到文件 ==========
+
+    function saveDataToFile(data, pageName) {
+      var jsonStr = JSON.stringify(data, null, 2);
+      var filename = generateFileName(pageName);
+      var blob = new Blob([jsonStr], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      return filename;
+    }
+
+    // ========== 复制到剪贴板 ==========
+
+    function copyToClipboard(data) {
+      var jsonStr = JSON.stringify(data, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(jsonStr);
+      }
+      return Promise.reject(new Error('Clipboard API not available'));
+    }
+
+    // ========== 显示数据后的操作面板 ==========
+
+    function onDataReceived(data, pageName, nodeCount) {
+      currentData = data;
+      currentMeta = { pageName: pageName, nodeCount: nodeCount };
+      saveOptions.style.display = 'block';
+      setStatus('success',
+        '✅ 数据提取成功！',
+        '页面/节点: ' + pageName + ' | 节点数: ' + nodeCount +
+        '<br>点击下方按钮保存到文件或复制到剪贴板'
+      );
+      enableButtons();
+    }
+
+    // ========== UI 事件 ==========
+
+    exportPageBtn.addEventListener('click', function() {
+      exportPageBtn.disabled = true;
+      exportSelBtn.disabled = true;
+      saveOptions.style.display = 'none';
+      currentData = null;
+      setStatus('info', '正在提取页面数据...');
+      parent.postMessage({ pluginMessage: { type: 'export-current-page' } }, '*');
+    });
+
+    exportSelBtn.addEventListener('click', function() {
+      exportPageBtn.disabled = true;
+      exportSelBtn.disabled = true;
+      saveOptions.style.display = 'none';
+      currentData = null;
+      setStatus('info', '正在提取选中节点...');
+      parent.postMessage({ pluginMessage: { type: 'export-selection' } }, '*');
+    });
+
+    saveToFileBtn.addEventListener('click', function() {
+      if (!currentData) return;
+      var filename = saveDataToFile(currentData, currentMeta.pageName);
+      setStatus('success',
+        '✅ 文件已保存！',
+        '文件名: <strong>' + filename + '</strong>' +
+        '<br>页面: ' + currentMeta.pageName + ' | 节点数: ' + currentMeta.nodeCount
+      );
+      saveOptions.style.display = 'none';
+    });
+
+    copyToClipboardBtn.addEventListener('click', function() {
+      if (!currentData) return;
+      copyToClipboard(currentData).then(function() {
+        setStatus('success',
+          '✅ 已复制到剪贴板！',
+          '页面: ' + currentMeta.pageName + ' | 节点数: ' + currentMeta.nodeCount +
+          '<br><strong>提示:</strong> 数据已就绪，可粘贴到 Claude 或其他编辑器。'
+        );
+        saveOptions.style.display = 'none';
+      }).catch(function(err) {
+        setStatus('error',
+          '❌ 复制失败: ' + err.message,
+          '请尝试使用"保存到文件"按钮下载 JSON 文件。'
+        );
+      });
+    });
+
+    // ========== 接收宿主消息 ==========
+
+    window.onmessage = function(event) {
+      var msg = event.data.pluginMessage;
+      if (!msg) return;
+
+      switch (msg.type) {
+        case 'status':
+          setStatus('info', msg.text);
+          break;
+
+        case 'design-data':
+          onDataReceived(msg.data, msg.pageName, msg.nodeCount);
+          break;
+
+        case 'error':
+          setStatus('error', '❌ ' + msg.text);
+          enableButtons();
+          break;
+      }
+    };
+  </script>
+</body>
+</html>
